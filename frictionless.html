@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frictionless Labs – Growth by Conversion</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --ink: #1a1a1a;
+    --accent: #c8ff00;
+    --mid: #6b6b6b;
+    --border: rgba(0,0,0,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(245,242,238,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--ink); text-decoration: none; }
+  .nav-logo span { color: var(--mid); font-size: 13px; display: block; letter-spacing: 3px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--mid); }
+  .nav-cta { background: var(--black); color: var(--accent); padding: 10px 24px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: background 0.2s, color 0.2s; }
+  .nav-cta:hover { background: var(--accent); color: var(--black); }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 140px 64px 80px 64px; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--mid); margin-bottom: 32px; animation: fadeUp 0.8s ease both; }
+  .hero-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(72px, 8vw, 120px); line-height: 0.92; color: var(--ink); animation: fadeUp 0.9s 0.1s ease both; }
+  .hero-headline em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--mid); }
+  .hero-sub { margin-top: 36px; font-size: 17px; line-height: 1.7; color: var(--mid); max-width: 440px; animation: fadeUp 1s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 16px; margin-top: 48px; animation: fadeUp 1s 0.3s ease both; }
+  .btn-primary { background: var(--black); color: var(--accent); padding: 16px 36px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.25s; border: 2px solid var(--black); }
+  .btn-primary:hover { background: var(--accent); color: var(--black); border-color: var(--accent); }
+  .btn-outline { border: 2px solid var(--ink); color: var(--ink); padding: 16px 36px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.25s; }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+  .hero-right { background: var(--black); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; animation: fadeIn 1.2s 0.2s ease both; }
+  .hero-right-content { position: relative; z-index: 2; text-align: center; padding: 60px; }
+  .big-number { font-family: 'Bebas Neue', sans-serif; font-size: 180px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(200,255,0,0.3); display: block; animation: countUp 2s 0.5s ease both; }
+  .big-number-label { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,242,238,0.5); margin-top: -12px; }
+  .grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,255,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,0,0.04) 1px, transparent 1px); background-size: 48px 48px; }
+  .hero-stat-pill { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); background: rgba(200,255,0,0.1); border: 1px solid rgba(200,255,0,0.2); padding: 14px 28px; display: flex; gap: 24px; white-space: nowrap; animation: fadeUp 1.2s 0.8s ease both; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--accent); display: block; }
+  .stat-lbl { font-size: 10px; letter-spacing: 2px; color: rgba(245,242,238,0.4); text-transform: uppercase; }
+
+  /* ── TICKER ── */
+  .ticker { background: var(--black); padding: 14px 0; overflow: hidden; border-top: 1px solid rgba(200,255,0,0.2); }
+  .ticker-inner { display: flex; gap: 0; animation: ticker 30s linear infinite; width: max-content; }
+  .ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 3px; color: rgba(245,242,238,0.3); padding: 0 40px; display: flex; align-items: center; gap: 40px; }
+  .ticker-item span { color: var(--accent); font-size: 10px; }
+
+  /* ── SERVICES ── */
+  .section { padding: 120px 64px; }
+  .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: var(--ink); margin-bottom: 64px; }
+  .section-title em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--mid); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); }
+  .service-card { background: var(--white); padding: 48px 40px; position: relative; overflow: hidden; transition: background 0.3s; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .service-card:hover { background: var(--ink); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover .service-num, .service-card:hover .service-name, .service-card:hover .service-desc { color: var(--white); }
+  .service-num { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 3px; color: var(--mid); margin-bottom: 28px; transition: color 0.3s; }
+  .service-name { font-family: 'DM Serif Display', serif; font-size: 26px; font-style: italic; color: var(--ink); margin-bottom: 16px; line-height: 1.2; transition: color 0.3s; }
+  .service-desc { font-size: 14px; line-height: 1.7; color: var(--mid); transition: color 0.3s; }
+
+  /* ── PROCESS ── */
+  .process-section { background: var(--black); padding: 120px 64px; position: relative; overflow: hidden; }
+  .process-section .section-label { color: rgba(245,242,238,0.4); }
+  .process-section .section-title { color: var(--white); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+  .process-step { padding: 48px 36px; background: var(--black); border-top: 1px solid rgba(200,255,0,0.15); }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(200,255,0,0.2); display: block; margin-bottom: 24px; }
+  .step-name { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; font-weight: 500; }
+  .step-desc { font-size: 14px; line-height: 1.7; color: rgba(245,242,238,0.45); }
+
+  /* ── RESULTS ── */
+  .results-section { padding: 120px 64px; }
+  .results-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
+  .results-left { position: sticky; top: 120px; }
+  .results-right { display: flex; flex-direction: column; gap: 2px; background: var(--border); }
+  .result-row { background: var(--white); padding: 36px 40px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; transition: background 0.3s; cursor: default; }
+  .result-row:hover { background: #f0f0ea; }
+  .result-company { font-family: 'DM Serif Display', serif; font-size: 22px; font-style: italic; color: var(--ink); margin-bottom: 6px; }
+  .result-detail { font-size: 13px; color: var(--mid); line-height: 1.5; }
+  .result-metric { text-align: right; white-space: nowrap; }
+  .result-pct { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; color: var(--black); }
+  .result-pct-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); display: block; }
+
+  /* ── CTA ── */
+  .cta-section { background: var(--black); padding: 120px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; overflow: hidden; }
+  .cta-bg-text { position: absolute; bottom: -40px; right: -20px; font-family: 'Bebas Neue', sans-serif; font-size: 280px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(200,255,0,0.04); pointer-events: none; white-space: nowrap; }
+  .cta-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,242,238,0.4); margin-bottom: 20px; }
+  .cta-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 6vw, 88px); line-height: 0.95; color: var(--white); }
+  .cta-headline em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--accent); }
+  .cta-right { position: relative; z-index: 2; }
+  .cta-form { display: flex; flex-direction: column; gap: 16px; }
+  .cta-form input, .cta-form select { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 16px 20px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--white); outline: none; width: 100%; transition: border-color 0.2s; appearance: none; }
+  .cta-form input::placeholder { color: rgba(245,242,238,0.3); }
+  .cta-form input:focus, .cta-form select:focus { border-color: var(--accent); }
+  .cta-form select { color: rgba(245,242,238,0.6); }
+  .cta-form select option { background: var(--black); }
+  .btn-submit { background: var(--accent); color: var(--black); padding: 18px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; border: none; cursor: pointer; width: 100%; transition: all 0.25s; font-family: 'DM Sans', sans-serif; }
+  .btn-submit:hover { background: var(--white); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* ── CALL NOW ── */
+  .btn-call { display: inline-flex; align-items: center; gap: 10px; margin-top: 36px; border: 2px solid rgba(200,255,0,0.4); color: var(--accent); padding: 16px 28px; font-size: 14px; letter-spacing: 1px; font-weight: 500; text-decoration: none; transition: all 0.25s; background: rgba(200,255,0,0.05); }
+  .btn-call:hover { background: var(--accent); color: var(--black); border-color: var(--accent); }
+  .btn-call svg { flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer { border-top: 1px solid var(--border); padding: 48px 64px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; color: var(--ink); }
+  .footer-logo span { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--mid); display: block; font-weight: 300; }
+  .footer-copy { font-size: 12px; color: var(--mid); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 12px; color: var(--mid); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--ink); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes countUp { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 32px 60px; }
+    .hero-right { min-height: 320px; }
+    .section { padding: 80px 32px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .results-left { position: static; }
+    .cta-section { grid-template-columns: 1fr; padding: 80px 32px; gap: 48px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 32px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .process-section { padding: 80px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    FRICTIONLESS<em style="font-style:normal;color:#999">LABS</em>
+    <span>LAUNCH LANE · GROWTH BY CONVERSION</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Audit →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Conversion Rate Optimisation Agency</p>
+    <h1 class="hero-headline">
+      MORE<br>
+      REVENUE.<br>
+      <em>Same Traffic.</em>
+    </h1>
+    <p class="hero-sub">
+      We find the hidden leaks in your funnel and fix them — using data, behavioural science, and relentless experimentation.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Free CRO Audit</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="grid-overlay"></div>
+    <div class="hero-right-content">
+      <span class="big-number">1.8×</span>
+      <p class="big-number-label">Average Revenue Lift</p>
+    </div>
+    <div class="hero-stat-pill">
+      <div class="stat-item">
+        <span class="stat-num">20+</span>
+        <span class="stat-lbl">A/B Tests Run</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">74%</span>
+        <span class="stat-lbl">Win Rate</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">48h</span>
+        <span class="stat-lbl">Avg Time to Insight</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <p class="section-label reveal">What We Do</p>
+  <h2 class="section-title reveal">Every Conversion<br><em>Left on the Table</em><br>Is Our Problem.</h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <h3 class="service-name">Conversion Audits</h3>
+      <p class="service-desc">A forensic teardown of your entire funnel — from first click to final purchase. We surface every friction point, drop-off, and missed opportunity in your user journey.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <h3 class="service-name">A/B & Multivariate Testing</h3>
+      <p class="service-desc">Hypothesis-driven experiments built on behavioural data. We run statistically valid tests that give you confident decisions — not coin flips.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <h3 class="service-name">Landing Page Optimisation</h3>
+      <p class="service-desc">High-converting pages built around your customer's psychology. Every headline, CTA, and layout element is designed to move people from intent to action.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">04</p>
+      <h3 class="service-name">Checkout & Form CRO</h3>
+      <p class="service-desc">The last mile is where most revenue bleeds. We eliminate the friction that causes abandonment right before the sale — and make completing the action feel effortless.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">05</p>
+      <h3 class="service-name">User Behaviour Research</h3>
+      <p class="service-desc">Heatmaps, session recordings, user interviews, and surveys that reveal the "why" behind the data. Decisions grounded in how real humans actually behave.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">06</p>
+      <h3 class="service-name">CRO Strategy Retainer</h3>
+      <p class="service-desc">Ongoing experimentation managed end-to-end. A dedicated testing programme that compounds gains month after month — your always-on conversion engine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <p class="section-label reveal">How It Works</p>
+  <h2 class="section-title reveal">The Launch Lane<br><em>Framework</em></h2>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <span class="step-num">01</span>
+      <p class="step-name">Diagnose</p>
+      <p class="step-desc">Deep audit of analytics, heatmaps, and session data to pinpoint exactly where and why you're losing conversions.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">02</span>
+      <p class="step-name">Hypothesise</p>
+      <p class="step-desc">We build a prioritised testing backlog — ranked by potential impact, confidence, and implementation effort.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">03</span>
+      <p class="step-name">Experiment</p>
+      <p class="step-desc">Rigorous A/B tests run to statistical significance. No guesswork, no vanity metrics — just clean, reliable results.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">04</span>
+      <p class="step-name">Scale</p>
+      <p class="step-desc">Winners get implemented, insights compound, and we iterate — building a conversion advantage that grows over time.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div>
+    <p class="cta-label">Ready to Start?</p>
+    <h2 class="cta-headline">Stop Leaving<br>Revenue<br><em>Behind.</em></h2>
+    <p style="font-size:15px;line-height:1.7;color:rgba(245,242,238,0.45);margin-top:24px;max-width:380px;">
+      Tell us about your site and we'll send you a free conversion audit — no obligations, no fluff.
+    </p>
+
+    <!--
+    ╔══════════════════════════════════════════╗
+      CALL NOW BUTTON — edit your number here
+      1. href="tel:+27XXXXXXXXX" — digits only, no spaces
+      2. The visible text inside <span> below
+    ╚══════════════════════════════════════════╝
+    -->
+    <a href="tel:+27621109631" class="btn-call">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9a16 16 0 006.86 6.86l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      Call Now &nbsp;·&nbsp; <span>+27 621 109 631</span>
+    </a>
+  </div>
+
+  <div class="cta-right">
+    <div class="cta-form">
+      <input type="text"  id="f-name"    placeholder="Your Name">
+      <input type="email" id="f-email"   placeholder="Work Email">
+      <input type="url"   id="f-url"     placeholder="Website URL">
+      <select id="f-traffic">
+        <option value="" disabled selected>Monthly Traffic Volume</option>
+        <option>Under 5,000 visitors</option>
+        <option>5,000 – 25,000 visitors</option>
+        <option>25,000 – 100,000 visitors</option>
+        <option>100,000+ visitors</option>
+      </select>
+      <select id="f-goal">
+        <option value="" disabled selected>What's Your Goal?</option>
+        <option>Increase product purchases</option>
+        <option>Grow lead generation</option>
+        <option>Improve trial / demo sign-ups</option>
+        <option>Reduce checkout abandonment</option>
+        <option>Other</option>
+      </select>
+      <button class="btn-submit" id="btn-submit">Get Your Free Audit Request →</button>
+      <p id="form-msg" style="display:none;font-size:13px;text-align:center;margin-top:4px;"></p>
+    </div>
+  </div>
+
+  <div class="cta-bg-text">CRO</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    FRICTIONLESS LABS
+    <span>LAUNCH LANE · GROWTH BY CONVERSION</span>
+  </div>
+  <p class="footer-copy">© 2026 Frictionless Labs. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  /*
+  ╔══════════════════════════════════════════════════════════════╗
+    GOOGLE SHEETS — paste your Apps Script Web App URL below
+    Steps:
+    1. Google Sheet → Extensions → Apps Script
+    2. Paste the doPost function from the comment at the bottom
+    3. Deploy → New Deployment → Web App → Anyone
+    4. Copy the URL and replace the placeholder below
+  ╚══════════════════════════════════════════════════════════════╝
+  */
+  const SHEET_URL = 'https://script.google.com/macros/library/d/1f_83WEt-0CpideKeAfmrfFuEiGquJEA6k1mj69jxR7_YOgBhXheShvr5/1';
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form → Google Sheets
+  document.getElementById('btn-submit').addEventListener('click', async () => {
+    const btn  = document.getElementById('btn-submit');
+    const msg  = document.getElementById('form-msg');
+    const name    = document.getElementById('f-name').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const url     = document.getElementById('f-url').value.trim();
+    const traffic = document.getElementById('f-traffic').value;
+    const goal    = document.getElementById('f-goal').value;
+
+    if (!name || !email) {
+      msg.style.display = 'block';
+      msg.style.color   = '#ff6b6b';
+      msg.textContent   = 'Please fill in at least your name and email.';
+      return;
+    }
+
+    btn.textContent   = 'Sending…';
+    btn.disabled      = true;
+    msg.style.display = 'none';
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, url, traffic, goal, timestamp: new Date().toISOString() })
+      });
+      btn.textContent      = '✓ Audit Request Sent!';
+      btn.style.background = 'var(--accent)';
+      msg.style.display    = 'block';
+      msg.style.color      = 'rgba(200,255,0,0.7)';
+      msg.textContent      = "We'll be in touch within 24 hours.";
+      ['f-name','f-email','f-url','f-traffic','f-goal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.tagName === 'SELECT' ? (el.selectedIndex = 0) : (el.value = '');
+      });
+    } catch (err) {
+      msg.style.display = 'block';
+      msg.style.color   = '#ff6b6b';
+      msg.textContent   = 'Something went wrong. Please try again or call us directly.';
+    }
+
+    setTimeout(() => {
+      btn.textContent      = 'Get Your Free Audit Request →';
+      btn.style.background = '';
+      btn.disabled         = false;
+    }, 5000);
+  });
+</script>
+
+<!--
+╔══════════════════════════════════════════════════════════════╗
+  GOOGLE APPS SCRIPT — paste into Extensions → Apps Script
+╚══════════════════════════════════════════════════════════════╝
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data  = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Timestamp','Name','Email','Website','Traffic','Goal']);
+  }
+  sheet.appendRow([data.timestamp, data.name, data.email, data.url, data.traffic, data.goal]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'success' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+-->
+
+</body>
+</html>
